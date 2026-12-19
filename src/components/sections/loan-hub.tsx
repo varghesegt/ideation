@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { LOAN_PARTNERS_12, LOAN_PILLARS, LoanPartner } from "@/data/new-project-data";
+import { LOAN_PARTNERS_12, LOAN_PILLARS } from "@/data/new-project-data";
 import { BankLogo } from "@/components/ui/bank-logo";
 import {
   CheckCircle2,
@@ -14,26 +13,35 @@ import {
 
 interface LoanHubProps {
   onOpenModal: (topic?: string) => void;
-  isDetailed?: boolean;
 }
 
-export function LoanHub({ onOpenModal, isDetailed = false }: LoanHubProps) {
+export function LoanHub({ onOpenModal }: LoanHubProps) {
   // EMI Calculator State
   const [loanAmount, setLoanAmount] = useState<number>(30); // in Lakhs
   const [loanTenure, setLoanTenure] = useState<number>(10); // in Years
   const [interestRate, setInterestRate] = useState<number>(9.5); // in %
 
-  // Monthly EMI calculation: P * r * (1+r)^n / ((1+r)^n - 1)
+  // Monthly EMI calculation: P * r * (1+r)^n / ((1+r)^n - 1), guarded for 0% rate
   const monthlyRate = interestRate / 12 / 100;
   const totalMonths = loanTenure * 12;
   const principal = loanAmount * 100000;
-  const estimatedEmi = Math.round(
-    (principal * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) /
-      (Math.pow(1 + monthlyRate, totalMonths) - 1)
-  );
+  const estimatedEmi =
+    monthlyRate === 0
+      ? Math.round(principal / totalMonths)
+      : Math.round(
+          (principal * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) /
+            (Math.pow(1 + monthlyRate, totalMonths) - 1)
+        );
+  const totalRepayment = estimatedEmi * totalMonths;
+  const totalInterest = Math.max(0, totalRepayment - principal);
+  const principalShare =
+    totalRepayment > 0 ? Math.round((principal / totalRepayment) * 100) : 100;
 
   return (
-    <section id="loan-hub" className="py-16 sm:py-24 bg-[#f8fafc] border-t border-b border-[#dce4ef] relative overflow-hidden">
+    <section
+      id="loan-hub"
+      className="py-16 sm:py-24 bg-[#f8fafc] border-t border-b border-[#dce4ef] relative overflow-hidden"
+    >
       {/* Background Subtle Ambience */}
       <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
 
@@ -51,6 +59,7 @@ export function LoanHub({ onOpenModal, isDetailed = false }: LoanHubProps) {
 
           <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
             <button
+              type="button"
               onClick={() => onOpenModal("Education Loan Pre-Assessment")}
               className="btn-primary w-full sm:w-auto justify-center"
             >
@@ -99,7 +108,7 @@ export function LoanHub({ onOpenModal, isDetailed = false }: LoanHubProps) {
           </p>
         </div>
 
-        {/* Highly Designed Partner Cards Grid (12 Institutions) */}
+        {/* Partner Cards Grid (12 Institutions) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-16">
           {LOAN_PARTNERS_12.map((partner) => (
             <article
@@ -176,6 +185,7 @@ export function LoanHub({ onOpenModal, isDetailed = false }: LoanHubProps) {
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => onOpenModal(`Education Loan Application via ${partner.name}`)}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#1a56db] hover:bg-[#1243b4] px-3.5 py-2 rounded-lg shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap"
                 >
@@ -187,8 +197,16 @@ export function LoanHub({ onOpenModal, isDetailed = false }: LoanHubProps) {
           ))}
         </div>
 
+        {/* Indicative Rates Disclaimer */}
+        <p className="text-[11px] text-[#64748b] -mt-10 mb-12 max-w-3xl leading-relaxed">
+          *Indicative loan amounts, moratorium terms, and interest rates shown above are for planning reference as of 2026 and are subject to lender underwriting, eligibility, university ranking, and periodic rate revisions.
+        </p>
+
         {/* Interactive Loan EMI Estimator Box */}
-        <div id="loan-calculator" className="bg-[#edf3ff] rounded-2xl border border-[#cadbfa] p-6 sm:p-10 shadow-lg relative overflow-hidden">
+        <div
+          id="loan-calculator"
+          className="bg-[#edf3ff] rounded-2xl border border-[#cadbfa] p-6 sm:p-10 shadow-lg relative overflow-hidden"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Controls */}
             <div className="lg:col-span-7 space-y-6">
@@ -210,16 +228,20 @@ export function LoanHub({ onOpenModal, isDetailed = false }: LoanHubProps) {
                 {/* Slider 1: Loan Amount */}
                 <div className="bg-white p-4 rounded-xl border border-[#cadbfa]">
                   <div className="flex justify-between items-center text-xs font-semibold text-[#0f172a] mb-2">
-                    <span className="text-[#64748b]">Loan Amount Needed</span>
+                    <label htmlFor="loan-amount-slider" className="text-[#64748b]">
+                      Loan Amount Needed
+                    </label>
                     <span className="text-[#1a56db] font-display font-extrabold text-base sm:text-lg">
                       ₹{loanAmount} Lakhs
                     </span>
                   </div>
                   <input
+                    id="loan-amount-slider"
                     type="range"
                     min="5"
                     max="100"
                     step="5"
+                    aria-label="Loan amount needed in lakhs"
                     value={loanAmount}
                     onChange={(e) => setLoanAmount(Number(e.target.value))}
                     className="w-full accent-[#1a56db] cursor-pointer h-2 bg-[#e2e8f0] rounded-lg"
@@ -235,16 +257,20 @@ export function LoanHub({ onOpenModal, isDetailed = false }: LoanHubProps) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="bg-white p-4 rounded-xl border border-[#cadbfa]">
                     <div className="flex justify-between items-center text-xs font-semibold text-[#0f172a] mb-2">
-                      <span className="text-[#64748b]">Repayment Tenure</span>
+                      <label htmlFor="loan-tenure-slider" className="text-[#64748b]">
+                        Repayment Tenure
+                      </label>
                       <span className="text-[#1a56db] font-display font-bold text-sm">
                         {loanTenure} Years
                       </span>
                     </div>
                     <input
+                      id="loan-tenure-slider"
                       type="range"
                       min="5"
                       max="15"
                       step="1"
+                      aria-label="Repayment tenure in years"
                       value={loanTenure}
                       onChange={(e) => setLoanTenure(Number(e.target.value))}
                       className="w-full accent-[#1a56db] cursor-pointer h-2 bg-[#e2e8f0] rounded-lg"
@@ -258,22 +284,26 @@ export function LoanHub({ onOpenModal, isDetailed = false }: LoanHubProps) {
 
                   <div className="bg-white p-4 rounded-xl border border-[#cadbfa]">
                     <div className="flex justify-between items-center text-xs font-semibold text-[#0f172a] mb-2">
-                      <span className="text-[#64748b]">Indicative Interest Rate</span>
+                      <label htmlFor="loan-rate-slider" className="text-[#64748b]">
+                        Indicative Interest Rate
+                      </label>
                       <span className="text-[#1a56db] font-display font-bold text-sm">
                         {interestRate}% p.a.
                       </span>
                     </div>
                     <input
+                      id="loan-rate-slider"
                       type="range"
                       min="8.5"
                       max="13"
                       step="0.25"
+                      aria-label="Indicative annual interest rate percentage"
                       value={interestRate}
                       onChange={(e) => setInterestRate(Number(e.target.value))}
                       className="w-full accent-[#1a56db] cursor-pointer h-2 bg-[#e2e8f0] rounded-lg"
                     />
                     <div className="flex justify-between text-[10px] text-[#64748b] mt-1">
-                      <span>8.5% (SBI)</span>
+                      <span>8.5% (Public)</span>
                       <span>9.75% (Avg)</span>
                       <span>13%</span>
                     </div>
@@ -293,27 +323,75 @@ export function LoanHub({ onOpenModal, isDetailed = false }: LoanHubProps) {
                   <span className="text-xs font-medium text-[#64748b]"> /month</span>
                 </div>
                 <span className="text-[11px] text-[#64748b] mt-1.5 block">
-                  Starts after course completion + 6 to 12 months grace period.
+                  Post course completion + 6 to 12 months grace period (excluding moratorium accrual).
                 </span>
+              </div>
+
+              {/* Principal vs Interest Breakdown */}
+              <div className="space-y-2 pt-1">
+                <div
+                  className="h-2.5 w-full rounded-full bg-[#e2e8f0] overflow-hidden flex"
+                  aria-label={`Principal ${principalShare} percent, interest ${100 - principalShare} percent`}
+                >
+                  <div
+                    className="h-full bg-[#1a56db]"
+                    style={{ width: `${principalShare}%` }}
+                  />
+                  <div
+                    className="h-full bg-[#f2a900]"
+                    style={{ width: `${100 - principalShare}%` }}
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-3 text-xs text-left pt-1">
+                  <div>
+                    <span className="text-[10px] uppercase tracking-wider text-[#64748b] flex items-center gap-1.5 font-semibold">
+                      <span className="w-2 h-2 rounded-full bg-[#1a56db] inline-block" />
+                      Principal
+                    </span>
+                    <strong className="text-[#0f172a] font-bold">
+                      ₹{principal.toLocaleString("en-IN")}
+                    </strong>
+                  </div>
+                  <div>
+                    <span className="text-[10px] uppercase tracking-wider text-[#64748b] flex items-center gap-1.5 font-semibold">
+                      <span className="w-2 h-2 rounded-full bg-[#f2a900] inline-block" />
+                      Total Interest
+                    </span>
+                    <strong className="text-[#0f172a] font-bold">
+                      ₹{totalInterest.toLocaleString("en-IN")}
+                    </strong>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between text-xs border-t border-[#edf2f7] pt-2 text-[#475569]">
+                  <span>Total Payable ({totalMonths} mos)</span>
+                  <strong className="text-[#0f172a]">
+                    ₹{totalRepayment.toLocaleString("en-IN")}
+                  </strong>
+                </div>
               </div>
 
               <div className="border-t border-[#edf2f7] pt-4 text-xs text-[#334155] space-y-2 text-left">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#15803d] flex-shrink-0" />
-                  <span>100% Tax deduction on interest under Section 80E</span>
+                  <span>Tax deduction on interest under Section 80E</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#15803d] flex-shrink-0" />
-                  <span>Pre-visa disbursement letter included</span>
+                  <span>Pre-visa disbursement letter support</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#15803d] flex-shrink-0" />
-                  <span>Zero pre-payment penalties on leading private schemes</span>
+                  <span>Zero pre-payment penalties on leading schemes</span>
                 </div>
               </div>
 
               <button
-                onClick={() => onOpenModal(`Education Loan Pre-Assessment (₹${loanAmount} Lakhs at ${interestRate}%)`)}
+                type="button"
+                onClick={() =>
+                  onOpenModal(
+                    `Education Loan Pre-Assessment (₹${loanAmount} Lakhs, ${loanTenure} Yrs @ ${interestRate}%)`
+                  )
+                }
                 className="btn-primary w-full justify-center text-xs py-3"
               >
                 <span>Request pre-approval assessment</span>

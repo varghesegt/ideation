@@ -18,7 +18,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "North America",
     number: "04",
     tagline: "Make space for big ideas",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Research universities, flexible majors, STEM OPT extensions, and merit fellowships across top US states.",
   },
   {
     slug: "uk",
@@ -28,7 +28,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "01",
     tagline: "Tradition meets fresh thinking",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Intensive 1-year Master's degrees, Russell Group institutions, and a 2-year Graduate Route work visa.",
   },
   {
     slug: "canada",
@@ -38,7 +38,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "North America",
     number: "02",
     tagline: "Room to grow, in every sense",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Co-op degree tracks, public universities and colleges, and post-graduation work pathways.",
   },
   {
     slug: "australia",
@@ -48,7 +48,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Oceania",
     number: "03",
     tagline: "Learning with a new perspective",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Group of Eight research campuses, strong engineering and business programs, and regional study perks.",
   },
   {
     slug: "germany",
@@ -58,7 +58,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "08",
     tagline: "Excellence in research and innovation",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Tuition-free public universities, English-taught STEM Master's, APS guidance, and 18-month job-seeker stay.",
   },
   {
     slug: "ireland",
@@ -68,7 +68,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "05",
     tagline: "A welcoming place to begin",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Europe's tech, pharma, and finance hub with English-taught degrees and a 2-year postgraduate stay-back.",
   },
   {
     slug: "france",
@@ -78,7 +78,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "09",
     tagline: "Culture, creativity and world-class management",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Top Grandes Écoles, English-taught management and design programs, and student housing subsidies (CAF).",
   },
   {
     slug: "new-zealand",
@@ -88,7 +88,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Oceania",
     number: "06",
     tagline: "Find your own kind of balance",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Globally ranked public universities, practical research degrees, and safe student-friendly campuses.",
   },
   {
     slug: "netherlands",
@@ -98,7 +98,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "10",
     tagline: "Pioneering international degrees in English",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Over 2,000 English-taught programs, strong applied sciences tracks, and a 1-year Orientation Year visa.",
   },
   {
     slug: "singapore",
@@ -108,7 +108,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Asia",
     number: "07",
     tagline: "Connected to what comes next",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Asia's premier business and tech gateway with fast-track degrees and close proximity to India.",
   },
   {
     slug: "uae",
@@ -118,7 +118,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Middle East",
     number: "11",
     tagline: "Global campuses in a booming hub",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Branch campuses of UK, US, and Australian universities paired with internship access across Dubai and Abu Dhabi.",
   },
   {
     slug: "spain",
@@ -128,7 +128,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "12",
     tagline: "Vibrant lifestyle and leading business schools",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Internationally accredited business schools, affordable living costs, and rich cultural student life.",
   },
   {
     slug: "italy",
@@ -138,7 +138,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "13",
     tagline: "Historic universities and generous regional scholarships",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "English-taught engineering, architecture, and medicine with need-based DSU/EDISU regional grants.",
   },
   {
     slug: "switzerland",
@@ -148,7 +148,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "14",
     tagline: "Pinnacle of hospitality, science and precision",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "World-leading hospitality management schools, applied sciences research, and paid internship placements.",
   },
   {
     slug: "austria",
@@ -158,7 +158,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "15",
     tagline: "Affordable public education in Central Europe",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Low public university tuition fees, high quality of life, and strong research in engineering and arts.",
   },
   {
     slug: "belgium",
@@ -168,7 +168,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "16",
     tagline: "Heart of Europe with prestigious research institutions",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Affordable European tuition, EU policy and economics hubs, and multilingual career exposure.",
   },
   {
     slug: "hungary",
@@ -178,7 +178,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "17",
     tagline: "Low tuition and Stipendium Hungaricum grants",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Budget-friendly English degrees in IT, medicine, and business alongside full government scholarship options.",
   },
   {
     slug: "finland",
@@ -188,7 +188,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "18",
     tagline: "World's happiest country with elite higher education",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Innovation-led universities, tuition waivers for merit applicants, and generous post-study residence rules.",
   },
   {
     slug: "czech-republic",
@@ -198,7 +198,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "19",
     tagline: "Rich heritage and affordable English programs",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Strong technical, computing, and medical faculties in Central Europe with manageable living costs.",
   },
   {
     slug: "portugal",
@@ -208,7 +208,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "20",
     tagline: "Warm climate and low European living costs",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Growing startup and tech ecosystem with English-taught business and computing degrees.",
   },
   {
     slug: "poland",
@@ -218,7 +218,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "21",
     tagline: "Leading tech and medical education in Europe",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Economical tuition for engineering, IT, and management degrees inside the Schengen Area.",
   },
   {
     slug: "latvia",
@@ -228,7 +228,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Europe",
     number: "22",
     tagline: "Affordable European degrees with Schengen access",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Accessible entry requirements, low living expenses, and English-medium engineering and aviation tracks.",
   },
   {
     slug: "malaysia",
@@ -238,7 +238,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Asia",
     number: "23",
     tagline: "Branch campuses of top UK and Australian universities",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Earn internationally recognized British or Australian degrees at significantly lower Asian tuition costs.",
   },
   {
     slug: "japan",
@@ -248,7 +248,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Asia",
     number: "24",
     tagline: "High-tech innovation and generous MEXT scholarships",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Cutting-edge robotics, AI, and engineering degrees with English tracks and government fellowship support.",
   },
   {
     slug: "timor-leste",
@@ -258,7 +258,7 @@ export const DESTINATIONS_25: DestinationItem[] = [
     region: "Asia-Pacific",
     number: "25",
     tagline: "Unique regional study and exchange opportunities",
-    description: "Explore study options and ask our advisors about this destination.",
+    description: "Specialized regional study and academic exchange pathways; speak with an advisor for current intakes.",
   },
 ];
 
@@ -671,6 +671,7 @@ export interface VideoTestimonial {
   duration: string;
   thumbnail: string;
   quote: string;
+  videoUrl?: string;
 }
 
 export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [

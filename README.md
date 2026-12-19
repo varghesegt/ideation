@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ideation Education Services Website
 
-## Getting Started
+Production Next.js (App Router, static export) website for **Ideation Education Services** — study abroad guidance, 25+ global destinations, 12+ education loan & NBFC partners with an interactive EMI estimator, student stories, study guides, and enquiry workflows.
 
-First, run the development server:
+**Live site:** https://varghesegt.github.io/ideation/  
+**Contact email:** `ideationeduservices@gmail.com`
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality Checks & Static Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-## Learn More
+For a GitHub Pages subpath build (identical to CI):
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# PowerShell
+$env:GITHUB_ACTIONS="true"; npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Optional Production Integrations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Copy `.env.example` to `.env.local` (for local dev) or configure matching **Repository Variables / Secrets** on GitHub Actions to enable optional features without changing code:
 
-## Deploy on Vercel
+| Variable | GitHub Location | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Variable | Canonical site URL when moving to a custom domain |
+| `NEXT_PUBLIC_WEB3FORMS_KEY` | Secret | Enables silent direct inbox delivery via Web3Forms |
+| `NEXT_PUBLIC_FORM_ENDPOINT` | Variable | Custom HTTPS POST endpoint for form submissions |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Variable | Adds WhatsApp chat links (digits only, e.g. `919XXXXXXXXX`) |
+| `NEXT_PUBLIC_CONTACT_PHONE` | Variable | Displays clickable phone number in Contact and Footer |
+| `NEXT_PUBLIC_BOOKING_URL` | Variable | Adds Cal.com / Calendly booking links in forms & contact page |
+| `NEXT_PUBLIC_GA_ID` | Variable | Enables GA4 analytics (`G-...`) with IP anonymization |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+When neither `NEXT_PUBLIC_WEB3FORMS_KEY` nor `NEXT_PUBLIC_FORM_ENDPOINT` is configured, enquiry forms gracefully fall back to launching the visitor’s email app alongside **Open in Gmail** and **Copy enquiry details** buttons so enquiries are never lost.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+Pushes to `main` trigger [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which runs TypeScript checks, ESLint, builds the static export into `./out`, and publishes to GitHub Pages.

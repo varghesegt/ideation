@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { LOAN_PARTNERS_12 } from "@/data/new-project-data";
 import { BankLogo } from "@/components/ui/bank-logo";
-import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 
 interface LoanMarqueeHomeProps {
   onOpenModal: (topic?: string) => void;
@@ -32,16 +32,14 @@ export function LoanMarqueeHome({ onOpenModal }: LoanMarqueeHomeProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
-            <Link
-              href="/services#loan-hub"
-              className="btn-primary"
-            >
+            <Link href="/services#loan-hub" className="btn-primary">
               <span>Explore all loan schemes & EMI</span>
               <span>↗</span>
             </Link>
             <button
+              type="button"
               onClick={() => onOpenModal("Education Loan Pre-Assessment")}
-              className="btn-secondary cursor-pointer"
+              className="btn-secondary"
             >
               <span>Check loan eligibility</span>
             </button>
@@ -80,13 +78,15 @@ export function LoanMarqueeHome({ onOpenModal }: LoanMarqueeHomeProps) {
             <Link
               key={`${partner.id}-${idx}`}
               href="/services#loan-hub"
+              tabIndex={idx >= LOAN_PARTNERS_12.length ? -1 : undefined}
+              aria-hidden={idx >= LOAN_PARTNERS_12.length ? true : undefined}
               className="flex-shrink-0 bg-white border border-[#dce4ef] hover:border-[#1a56db] hover:shadow-md px-5 py-3 rounded-md transition-all flex items-center gap-4 group cursor-pointer"
-              title={`${partner.name} - Click to view detailed scheme in Our Support`}
+              title={`${partner.name} - View scheme details in Our Support`}
             >
               <div className="h-9 flex items-center">
                 <BankLogo id={partner.id} className="h-8 w-auto object-contain" />
               </div>
-              
+
               <div className="border-l border-[#e2e8f0] pl-3.5 space-y-0.5 text-left">
                 <div className="text-[10px] uppercase font-bold tracking-wider text-[#1a56db]">
                   {partner.maxAmount}
@@ -104,7 +104,7 @@ export function LoanMarqueeHome({ onOpenModal }: LoanMarqueeHomeProps) {
       {/* Micro Redirection Note */}
       <div className="max-w-[1160px] mx-auto px-4 sm:px-6 mt-6 flex items-center justify-between text-xs text-[#64748b]">
         <span>
-          *Hover over any logo to pause. Click to view complete details, document checklist, and EMI calculator in Our Support.
+          *Hover over any logo to pause. Click to compare partner schemes and use the EMI calculator in Our Support.
         </span>
         <Link
           href="/services#loan-hub"

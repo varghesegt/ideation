@@ -16,25 +16,25 @@ export const FAQS: FAQItem[] = [
     id: "f2",
     category: "costs",
     question: "Do you really provide 100% free counseling?",
-    answer: "Yes, absolutely! All our core counseling and application advisory services are completely free of cost throughout your entire journey. We operate on official institutional partnerships with global universities, meaning students never pay any hidden advisory or file charges to us."
+    answer: "Yes! Our initial counseling and application guidance is designed to be transparent with zero hidden advisory charges. Speak with our team to understand any university application fees or third-party costs (tests, visa fees, translations) that apply to your destination."
   },
   {
     id: "f3",
     category: "universities",
     question: "Which countries and universities do you support?",
-    answer: "We support over 25 destination countries including the USA, UK, Canada, Australia, Germany, France, Ireland, Netherlands, New Zealand, Singapore, UAE, Switzerland, Italy, Spain, Austria, Poland, Hungary, and more, partnering directly with 500+ accredited universities."
+    answer: "We support over 25 destination countries including the USA, UK, Canada, Australia, Germany, France, Ireland, Netherlands, New Zealand, Singapore, UAE, Switzerland, Italy, Spain, Austria, Poland, Hungary, and more, guiding applications across accredited public and private universities."
   },
   {
     id: "f4",
     category: "counseling",
     question: "How can I get started?",
-    answer: "Getting started is simple. Fill out our free consultation form on the website or WhatsApp our advisory team. An assigned senior counselor will reach out within 24 hours to schedule your personalized profile audit and country planning session."
+    answer: "Getting started is simple. Submit an enquiry on our Contact page or click 'Let’s talk' anywhere on the site. An advisor will follow up to schedule your personalized profile discussion and country planning session."
   },
   {
     id: "f5",
     category: "visas",
     question: "What is your student visa success rate?",
-    answer: "Ideation Edu Services maintains a 98% visa success rate. Our dedicated visa filing team conducts meticulous financial verification, assists with sponsor affidavits, and runs realistic 1-on-1 mock consular interview drills before your appointment."
+    answer: "Ideation Education Services has maintained a 98.4% visa approval rate across 300+ guided applications since 2015. Our advisors conduct careful financial verification, review sponsor affidavits, and run 1-on-1 mock interview prep before your appointment."
   },
   {
     id: "f6",

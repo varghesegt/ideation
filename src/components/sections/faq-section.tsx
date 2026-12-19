@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, HelpCircle, MessageSquare } from "lucide-react";
-import { FAQS, FAQItem } from "@/data/faq";
+import { ChevronDown } from "lucide-react";
+import { FAQS } from "@/data/faq";
 
 export function FAQSection() {
   const [openId, setOpenId] = useState<string | null>("f1");
@@ -11,7 +11,7 @@ export function FAQSection() {
   const categories = [
     { id: "all", label: "All Questions" },
     { id: "general", label: "General" },
-    { id: "costs", label: "Costs & Free Counseling" },
+    { id: "costs", label: "Costs & Funding" },
     { id: "visas", label: "Visas & Work Rights" },
     { id: "universities", label: "Universities" },
   ];
@@ -22,21 +22,23 @@ export function FAQSection() {
       : FAQS.filter((f) => f.category === activeCategory);
 
   const toggle = (id: string) => {
-    setOpenId(openId === id ? null : id);
+    setOpenId((prev) => (prev === id ? null : id));
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
+    <div className="max-w-4xl mx-auto space-y-7">
       {/* Category Pills */}
       <div className="flex flex-wrap items-center justify-center gap-2">
         {categories.map((cat) => (
           <button
             key={cat.id}
+            type="button"
             onClick={() => setActiveCategory(cat.id)}
-            className={`px-4 py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
+            aria-pressed={activeCategory === cat.id}
+            className={`px-4 py-2 text-xs font-semibold rounded-md transition-all cursor-pointer ${
               activeCategory === cat.id
-                ? "bg-blue-600 text-white shadow-md"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                ? "bg-[#1a56db] text-white shadow-xs"
+                : "bg-white text-[#41536a] border border-[#dce4ef] hover:border-[#1a56db] hover:text-[#1a56db]"
             }`}
           >
             {cat.label}
@@ -45,49 +47,58 @@ export function FAQSection() {
       </div>
 
       {/* Accordion List */}
-      <div className="space-y-4">
+      <div className="space-y-3">
         {filteredFaqs.map((faq) => {
           const isOpen = openId === faq.id;
+          const panelId = `faq-panel-${faq.id}`;
           return (
             <div
               key={faq.id}
-              className={`rounded-2xl border transition-all duration-200 ${
+              className={`rounded-xl border transition-all duration-200 ${
                 isOpen
-                  ? "bg-white border-blue-200 shadow-md ring-1 ring-blue-100"
-                  : "bg-white/80 border-slate-200 hover:border-slate-300"
+                  ? "bg-white border-[#cadbfa] shadow-sm"
+                  : "bg-white border-[#dce4ef] hover:border-[#aac2e8]"
               }`}
             >
               <button
+                type="button"
                 onClick={() => toggle(faq.id)}
+                aria-expanded={isOpen}
+                aria-controls={panelId}
                 className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer"
               >
-                <div className="flex items-center gap-3">
-                  <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold transition-colors ${
+                <div className="flex items-center gap-3.5">
+                  <span
+                    aria-hidden="true"
+                    className={`w-7 h-7 rounded-md flex items-center justify-center text-xs font-bold flex-shrink-0 transition-colors ${
                       isOpen
-                        ? "bg-blue-600 text-white"
-                        : "bg-blue-50 text-blue-600"
+                        ? "bg-[#1a56db] text-white"
+                        : "bg-[#eaf1ff] text-[#1a56db]"
                     }`}
                   >
                     Q
-                  </div>
-                  <h4 className="font-bold text-slate-900 text-base sm:text-lg">
+                  </span>
+                  <h3 className="font-display font-bold text-[#172b43] text-sm sm:text-base leading-snug">
                     {faq.question}
-                  </h4>
+                  </h3>
                 </div>
-                <div
+                <span
+                  aria-hidden="true"
                   className={`w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-200 flex-shrink-0 ${
                     isOpen
-                      ? "rotate-180 bg-blue-100 text-blue-600"
-                      : "bg-slate-100 text-slate-500"
+                      ? "rotate-180 bg-[#eaf1ff] text-[#1a56db]"
+                      : "bg-[#f1f5f9] text-[#64748b]"
                   }`}
                 >
                   <ChevronDown className="w-4 h-4" />
-                </div>
+                </span>
               </button>
 
               {isOpen && (
-                <div className="px-6 pb-6 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100 animate-fade-in pl-17">
+                <div
+                  id={panelId}
+                  className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 pl-15 sm:pl-16 text-xs sm:text-sm text-[#475569] leading-relaxed border-t border-[#edf2f7] animate-fade-in"
+                >
                   {faq.answer}
                 </div>
               )}

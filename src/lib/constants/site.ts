@@ -1,66 +1,58 @@
-export const SITE_NAME = "Ideation Edu Services";
-export const SITE_TAGLINE = "Study Abroad Experts";
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export const SITE_NAME = "Ideation Education Services";
+export const SITE_LEGAL_NAME = "Ideation Edu Services (OPC) Private Limited";
+export const SITE_TAGLINE = "Study Abroad Guidance · Tamil Nadu";
 export const SITE_DESCRIPTION =
-  "Empowering students to achieve their international education dreams since 2015. Personalized counseling, university shortlisting, visa processing & end-to-end study abroad support across 25+ countries.";
-export const CONTACT_EMAIL = "info@ideationedu.com";
+  "Personal, end-to-end study abroad guidance from Manapparai and Tiruchirappalli, Tamil Nadu. University shortlisting, scholarships, education loans, and visa preparation across 25+ countries.";
+
+export const CONTACT_EMAIL = "ideationeduservices@gmail.com";
 export const FOUNDED_YEAR = 2015;
 
-export interface NavLink {
-  label: string;
-  href: string;
-  children?: NavLink[];
-}
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.GITHUB_ACTIONS
+    ? "https://varghesegt.github.io/ideation"
+    : "http://localhost:3000")
+).replace(/\/+$/, "");
 
-export const NAV_LINKS: NavLink[] = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  {
-    label: "Services",
-    href: "/services",
-    children: [
-      { label: "Profile Assessment", href: "/services/profile-assessment" },
-      { label: "University Shortlisting", href: "/services/university-shortlisting" },
-      { label: "Application Support", href: "/services/application-support" },
-      { label: "Scholarship Guidance", href: "/services/scholarship-guidance" },
-      { label: "Visa Processing", href: "/services/visa-processing" },
-      { label: "Pre-Departure Support", href: "/services/pre-departure-support" },
-      { label: "Test Preparation", href: "/services/test-preparation" },
-    ],
-  },
-  { label: "Destinations", href: "/destinations" },
-  { label: "Blog", href: "/blog" },
-  {
-    label: "Tools",
-    href: "/tools",
-    children: [
-      { label: "AI Profile Evaluator", href: "/tools/profile-evaluator" },
-      { label: "University Matcher", href: "/tools/university-matcher" },
-      { label: "Cost Calculator", href: "/tools/cost-calculator" },
-    ],
-  },
-  { label: "Contact", href: "/contact" },
-];
+export const SITE_ORIGIN = new URL(SITE_URL).origin;
 
-export const SOCIAL_LINKS = {
-  instagram: "https://instagram.com/ideationedu",
-  facebook: "https://facebook.com/ideationedu",
-  linkedin: "https://linkedin.com/company/ideationedu",
-  youtube: "https://youtube.com/@ideationedu",
-  twitter: "https://twitter.com/ideationedu",
-} as const;
-
-export const STATS = {
-  studentsGuided: { value: 1000, suffix: "+", label: "Students Guided" },
-  partnerUniversities: { value: 500, suffix: "+", label: "Partner Universities" },
-  successRate: { value: 98, suffix: "%", label: "Success Rate" },
-  countries: { value: 25, suffix: "+", label: "Countries Covered" },
-} as const;
+export const FORM_ENDPOINT = (process.env.NEXT_PUBLIC_FORM_ENDPOINT || "").trim();
+export const WEB3FORMS_KEY = (process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "").trim();
+export const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
+export const CONTACT_PHONE = (process.env.NEXT_PUBLIC_CONTACT_PHONE || "").trim();
+export const BOOKING_URL = (process.env.NEXT_PUBLIC_BOOKING_URL || "").trim();
+export const GA_ID = (process.env.NEXT_PUBLIC_GA_ID || "").trim();
 
 export const COMPANY_INFO = {
-  name: "Ideation Edu Services (OPC) Private Limited",
-  brand: "Ideation Education Services",
-  founded: 2015,
-  headquarters: "Tiruchirappalli, Tamil Nadu, India",
-  email: "info@ideationedu.com",
-  tagline: "Plan Your Study Abroad Journey with Expert Guidance",
+  legalName: SITE_LEGAL_NAME,
+  brand: SITE_NAME,
+  founded: FOUNDED_YEAR,
+  serviceAreas: ["Manapparai", "Tiruchirappalli", "Tamil Nadu"],
+  region: "Tamil Nadu",
+  country: "IN",
+  headquarters: "Manapparai · Tiruchirappalli, Tamil Nadu, India",
+  email: CONTACT_EMAIL,
+  lastUpdated: "December 2026",
 } as const;
+
+export function buildGmailComposeUrl(subject: string, body: string): string {
+  const params = new URLSearchParams({
+    view: "cm",
+    fs: "1",
+    to: CONTACT_EMAIL,
+    su: subject,
+    body,
+  });
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
+export function buildMailtoUrl(subject: string, body: string): string {
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function buildWhatsAppUrl(message: string): string | null {
+  if (!WHATSAPP_NUMBER) return null;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
