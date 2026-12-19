@@ -66,12 +66,17 @@ export default function ContactPage() {
                 </div>
 
                 {/* Photo Panel */}
-                <div
-                  className="h-[220px] rounded-[5px] bg-cover bg-center shadow-lg"
-                  style={{
-                    backgroundImage: `url('https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=900&q=85')`,
-                  }}
-                />
+                <div className="relative aspect-video w-full rounded-[6px] overflow-hidden shadow-lg border border-[#dce4ef] bg-[#edf3ff]">
+                  <Image
+                    src={asset("/images/contact-counseling.jpg")}
+                    alt="Study abroad advisor having a personal counseling conversation with two students"
+                    fill
+                    priority
+                    unoptimized
+                    sizes="(max-width: 1024px) 100vw, 460px"
+                    className="object-cover object-center"
+                  />
+                </div>
 
                 {/* Office Card */}
                 <div className="card-clean p-6 space-y-3">
